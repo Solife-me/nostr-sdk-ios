@@ -46,6 +46,17 @@ struct MessageKeys {
 /// See [NIP-44 - Encrypted Payloads](https://github.com/nostr-protocol/nips/blob/master/44.md).
 public protocol NIP44v2Encrypting {}
 
+public enum NIP44v2 {
+    private struct Helper: NIP44v2Encrypting {}
+
+    /// Calculates the NIP-44 v2 conversation key for user A's private key and user B's public key.
+    /// The result is equal to using user B's private key with user A's public key.
+    public static func conversationKey(privateKeyA: PrivateKey, publicKeyB: PublicKey) throws -> Data {
+        let key = try Helper().conversationKey(privateKeyA: privateKeyA, publicKeyB: publicKeyB)
+        return key.withUnsafeBytes { Data($0) }
+    }
+}
+
 public extension NIP44v2Encrypting {
 
     /// Produces a `String` containing `plaintext` that has been encrypted using the `privateKey` of user A and the `publicKey`  of user B.
